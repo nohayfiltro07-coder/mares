@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mares de Pólvora - Fase 1</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- HUD Superior -->
+  <div id="hud-layer">
+    <div id="top-bar" class="hud-scaleable">
+      <div class="stat-pill">🪙 <span id="stat-gold">150</span></div>
+      <div class="stat-pill">🪵 <span id="stat-wood">10</span></div>
+      <div class="stat-pill">💣 <span id="stat-ammo">15</span></div>
+      <div class="stat-pill">🍖 <span id="stat-food">12</span></div>
+      <div class="stat-pill">👥 <span id="stat-crew">6</span></div>
+      <div class="stat-pill">🧭 Viento: <span id="stat-wind">NE</span></div>
+      <button id="btn-options" class="big-btn small-action">⚙ Opciones</button>
+    </div>
+
+    <!-- Mensaje de estado / contexto -->
+    <div id="toast-msg" class="hud-scaleable">Navega hacia el Puerto o recoge naufragios flotantes</div>
+
+    <!-- Controles táctiles grandes -->
+    <div id="controls-bottom">
+      <div id="steer-group" class="hud-scaleable">
+        <button id="btn-left" class="big-btn ctrl-btn">◀ BABOR</button>
+        <button id="btn-right" class="big-btn ctrl-btn">ESTRIBOR ▶</button>
+      </div>
+
+      <div id="action-group" class="hud-scaleable">
+        <button id="btn-sail" class="big-btn ctrl-btn">⛵ Velas: 100%</button>
+        <button id="btn-context" class="big-btn ctrl-btn primary-btn" disabled>⚓ Puerto / Recoger</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Puerto -->
+  <div id="port-modal" class="modal hidden">
+    <div class="modal-card hud-scaleable">
+      <h2>⚓ Puerto Real de Tortuga</h2>
+      <p class="modal-sub">Oro disponible: <strong><span id="port-gold">0</span></strong> | Casco: <strong><span id="port-hp">100</span>%</strong></p>
+
+      <div class="shop-grid">
+        <div class="shop-item">
+          <span>🔧 Reparar Casco (+25%)</span>
+          <button id="buy-repair" class="big-btn shop-btn">25 🪙</button>
+        </div>
+        <div class="shop-item">
+          <span>💣 +10 Munición</span>
+          <button id="buy-ammo" class="big-btn shop-btn">20 🪙</button>
+        </div>
+        <div class="shop-item">
+          <span>🪵 +5 Madera</span>
+          <button id="buy-wood" class="big-btn shop-btn">20 🪙</button>
+        </div>
+        <div class="shop-item">
+          <span>🍖 +6 Provisiones</span>
+          <button id="buy-food" class="big-btn shop-btn">15 🪙</button>
+        </div>
+        <div class="shop-item">
+          <span>👥 +2 Tripulantes</span>
+          <button id="buy-crew" class="big-btn shop-btn">35 🪙</button>
+        </div>
+        <div class="shop-item">
+          <span>📦 Vender 5 Madera</span>
+          <button id="sell-wood" class="big-btn shop-btn sell-btn">+15 🪙</button>
+        </div>
+      </div>
+
+      <button id="btn-close-port" class="big-btn close-btn">⛵ Zarpar</button>
+    </div>
+  </div>
+
+  <!-- Modal de Opciones -->
+  <div id="options-modal" class="modal hidden">
+    <div class="modal-card hud-scaleable">
+      <h2>⚙ Opciones de Interfaz y Juego</h2>
+
+      <label class="opt-row">
+        <span>Tamaño de Interfaz y Botones: <strong id="lbl-scale">115%</strong></span>
+        <input id="opt-scale" type="range" min="80" max="150" step="5" value="115" />
+      </label>
+
+      <label class="opt-row">
+        <span>Opacidad de Controles: <strong id="lbl-opacity">92%</strong></span>
+        <input id="opt-opacity" type="range" min="40" max="100" step="4" value="92" />
+      </label>
+
+      <label class="opt-row">
+        <span>Volumen de Audio: <strong id="lbl-volume">75%</strong></span>
+        <input id="opt-volume" type="range" min="0" max="100" step="5" value="75" />
+      </label>
+
+      <label class="opt-row">
+        <span>Calidad Gráfica 3D:</span>
+        <select id="opt-quality" class="opt-select">
+          <option value="low">Baja (Máximo FPS)</option>
+          <option value="medium" selected>Media (Equilibrada)</option>
+          <option value="high">Alta (Más detalle)</option>
+        </select>
+      </label>
+
+      <div class="opt-actions">
+        <button id="btn-test-audio" class="big-btn shop-btn">🔊 Probar Sonido</button>
+        <button id="btn-close-options" class="big-btn close-btn">✔ Guardar y Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
