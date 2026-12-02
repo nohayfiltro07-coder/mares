@@ -1,0 +1,232 @@
+:root {
+  --hud-scale: 1.15;
+  --ctrl-opacity: 0.92;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+html, body, #game-container {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #072238;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #f8fafc;
+}
+
+#hud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+}
+
+.hud-scaleable {
+  transform: scale(var(--hud-scale));
+}
+
+#top-bar {
+  transform-origin: top left;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.stat-pill {
+  background: rgba(10, 25, 42, 0.82);
+  border: 2px solid rgba(251, 191, 36, 0.55);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+#toast-msg {
+  align-self: center;
+  transform-origin: center center;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+#controls-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+#steer-group {
+  transform-origin: bottom left;
+  display: flex;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+#action-group {
+  transform-origin: bottom right;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  pointer-events: auto;
+}
+
+.big-btn {
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  background: rgba(15, 35, 58, var(--ctrl-opacity));
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.big-btn:active {
+  transform: scale(0.95);
+  background: rgba(30, 64, 105, 1);
+}
+
+.big-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ctrl-btn {
+  min-width: 130px;
+  min-height: 68px;
+  padding: 12px 18px;
+  font-size: 18px;
+}
+
+.primary-btn {
+  background: rgba(180, 83, 9, var(--ctrl-opacity));
+  border-color: rgba(251, 191, 36, 0.85);
+}
+
+.small-action {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 8, 18, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+  touch-action: auto;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(680px, 94vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #0f243a;
+  border: 2px solid #f59e0b;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.modal-card h2 {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  color: #fbbf24;
+}
+
+.modal-sub {
+  margin: 0 0 14px 0;
+  font-size: 15px;
+  color: #cbd5e1;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 17, 29, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.shop-btn {
+  padding: 10px 14px;
+  font-size: 14px;
+  min-width: 86px;
+  background: #0369a1;
+}
+
+.sell-btn {
+  background: #15803d;
+}
+
+.close-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 17px;
+  background: #b45309;
+}
+
+.opt-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.opt-select {
+  padding: 10px;
+  border-radius: 10px;
+  background: #091827;
+  color: #fff;
+  border: 1px solid #475569;
+  font-size: 15px;
+}
+
+.opt-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.opt-actions .big-btn {
+  flex: 1;
+}
